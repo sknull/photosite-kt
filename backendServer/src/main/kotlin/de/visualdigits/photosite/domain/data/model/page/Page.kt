@@ -78,7 +78,15 @@ data class Page(
                 val clazz = determineStyleClass(page, currentPage)
                 val html1 = StringBuilder()
                     .append("                  <li id=\"$rolePrefix-${index + 1}-item\" class=\"$clazz\" itemprop=\"itemListElement\" itemscope itemtype=\"https://schema.org/ListItem\" aria-posinset=\"${index + 1}\" aria-setsize=\"$numberOfPages\">\n")
-                    .append(pageLink("subnavi", page, theme, locale, "                      ", level))
+                    .append(pageLink(
+                        naviName = "subnavi",
+                        page = page,
+                        theme = theme,
+                        locale = locale,
+                        indent = "                      ",
+                        level = level,
+                        mainNavi = false
+                    ))
                     .append("                      <meta itemprop=\"position\" content=\"${index + 1}\"/>")
                     .append("                  </li>\n")
                 html.append(html1)
@@ -87,27 +95,6 @@ data class Page(
             html
                 .append("              </ul>\n")
                 .append("          </div> <!-- $name - end -->\n      ")
-            return html.toString()
-        }
-
-        private fun pageLink(
-            naviName: String,
-            page: Page,
-            theme: String,
-            locale: Language,
-            indent: String? = "",
-            level: Int? = null,
-        ): String {
-            val html = StringBuilder()
-            val href = StringEscapeUtils.escapeHtml4("/pagetree/${page.path}")
-            val id = "$naviName${href.replace("/", "-")}"
-            html.append("$indent<a itemscope itemtype=\"https://schema.org/WebPage\" itemprop=\"item\" id=\"$id\" itemid=\"$id\" href=\"$href?lang=$locale&\" style=\"padding-left: ${10 + (level?:page.level) * 10}px;\">")
-                .append("<div class=\"nav-item\">")
-            page.icon?.let { i -> html.append("<div class=\"nav-icon\" itemprop=\"image\"><img src=\"/resources/themes/$theme/images/icons/$i.png\" alt=\"\"/></div>") }
-            html.append("<div class=\"nav-text\" itemprop=\"name\">${page.translationsMap[locale]?.name?:page.name}</div>")
-                .append("</div>")
-                .append("</a>\n")
-
             return html.toString()
         }
 
@@ -125,7 +112,14 @@ data class Page(
                 val clazz = determineStyleClass(child, currentPage)
                 val childAriaName1 = if (child.children.isNotEmpty()) " aria-activedescendant=\"${child.ariaName}-box\"" else ""
                 val html1 = StringBuilder("$indent<li id=\"${child.ariaName}-item\" class=\"$clazz\" itemprop=\"itemListElement\" itemscope itemtype=\"https://schema.org/ListItem\" aria-posinset=\"${index + 1}\" aria-setsize=\"$numberOfChildren\"$childAriaName1>\n")
-                    .append(pageLink("mainnavi", child, theme, locale, "$indent    "))
+                    .append(pageLink(
+                        naviName = "mainnavi",
+                        page = child,
+                        theme = theme,
+                        locale = locale,
+                        indent = "$indent    ",
+                        mainNavi = true
+                    ))
 
                 if (child.children.isNotEmpty()) {
                     val subFolders = child.children.filter { c -> c.children.isNotEmpty() }
@@ -146,6 +140,32 @@ data class Page(
                 html1.append("$indent</li>\n")
                 html.append(html1)
             }
+        }
+
+        private fun pageLink(
+            naviName: String,
+            page: Page,
+            theme: String,
+            locale: Language,
+            indent: String? = "",
+            level: Int? = null,
+            mainNavi: Boolean
+        ): String {
+            val html = StringBuilder()
+            val href = StringEscapeUtils.escapeHtml4("/pagetree/${page.path}")
+            val id = "$naviName${href.replace("/", "-")}"
+            html.append("$indent<a itemscope itemtype=\"https://schema.org/WebPage\" itemprop=\"item\" id=\"$id\" itemid=\"$id\" href=\"$href?lang=$locale&\" style=\"padding-left: ${10 + (level?:page.level) * 10}px;\">")
+                .append("<div class=\"nav-item\">")
+            if (page.icon != null) {
+                html.append("<div class=\"nav-icon\" itemprop=\"image\"><img src=\"/resources/themes/$theme/images/icons/${page.icon}.svg\" alt=\"\"/></div>")
+            } else if (mainNavi) {
+                html.append("<div class=\"nav-icon\" itemprop=\"image\"><img src=\"/resources/themes/$theme/images/icons/page.svg\" alt=\"\"/></div>")
+            }
+            html.append("<div class=\"nav-text\" itemprop=\"name\">${page.translationsMap[locale]?.name?:page.name}</div>")
+                .append("</div>")
+                .append("</a>\n")
+
+            return html.toString()
         }
 
         private fun determineStyleClass(page: Page, currentPage: Page): String {

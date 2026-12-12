@@ -112,11 +112,14 @@ kotlin {
         val androidMain by getting {
             dependencies {
                 // android
+                implementation("org.jetbrains.compose.ui:ui-tooling-preview:1.11.1")
                 implementation(libs.compose.components)
                 implementation(libs.androidx.activity.compose)
 
                 implementation(libs.koin.android)
                 implementation(libs.koin.androidx.compose)
+                implementation(libs.androidx.work)
+                implementation(libs.koin.androidx.workmanager)
                 implementation(libs.ktor.client.okhttp)
                 implementation(libs.sqldelight.android)
 

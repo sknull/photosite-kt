@@ -41,9 +41,9 @@ class HttpsConfiguration(
         factory.port = photosite.serverPort!!
         val ssl = Ssl()
         ssl.keyStore = photosite.ssl!!.keyStore!!
-        ssl.keyStoreType = photosite.ssl!!.keyStoreType!!
-        ssl.keyAlias = photosite.ssl!!.keyAlias!!
-        ssl.keyStorePassword = photosite.ssl!!.keyStorePassword!!
+        ssl.keyStoreType = photosite.ssl.keyStoreType!!
+        ssl.keyAlias = photosite.ssl.keyAlias!!
+        ssl.keyStorePassword = photosite.ssl.keyStorePassword!!
         factory.ssl = ssl
 
         // redirect http to https

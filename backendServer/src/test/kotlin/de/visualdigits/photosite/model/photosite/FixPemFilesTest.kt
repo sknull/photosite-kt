@@ -32,7 +32,7 @@ class FixPemFilesTest @Autowired constructor(
         val keyFile = File(secretsDir, "domain.key")
         val cerFile = File(secretsDir, "domain-chain.crt")
         val password = photosite.ssl!!.keyStorePassword!!
-        val alias = photosite.ssl!!.keyAlias!!
+        val alias = photosite.ssl.keyAlias!!
         // Die neue Konvertierungslogik aufrufen
         val keystoreBytes = domainCertificatesService.convertPEMToPKCS12(keyFile, cerFile, password, alias)
 

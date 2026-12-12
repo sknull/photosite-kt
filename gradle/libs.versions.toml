@@ -7,6 +7,7 @@ version-tv-material = "1.1.0"
 
 version-androidx-activityCompose = "1.13.0"
 version-androidx-lifecycle = "2.10.0" # DO NOT UPGRADE FOR NOW - needs agp 9.1
+version-androidx-work = "2.11.2"
 version-com-drewnoakes-metadata-extractor = "2.19.0"
 version-com-github-rjeschke-txtmark = "0.13"
 version-net-coobird-thumbnailator = "0.4.21"
@@ -63,6 +64,8 @@ net-coobird-thumbnailator = { module = "net.coobird:thumbnailator", version.ref 
 com-drewnoakes-metadata-extractor = { module = "com.drewnoakes:metadata-extractor", version.ref = "version-com-drewnoakes-metadata-extractor" }
 com-github-rjeschke-txtmark = { module = "com.github.rjeschke:txtmark", version.ref = "version-com-github-rjeschke-txtmark" }
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "version-androidx-activityCompose" }
+androidx-work = { module = "androidx.work:work-runtime-ktx", version.ref = "version-androidx-work" }
+koin-androidx-workmanager = { module = "io.insert-koin:koin-androidx-workmanager", version.ref = "version-koin" }
 androidx-lifecycle-runtime-compose = { module = "org.jetbrains.androidx.lifecycle:lifecycle-runtime-compose", version.ref = "version-androidx-lifecycle" }
 androidx-lifecycle-viewmodel = { module = "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-compose", version.ref = "version-androidx-lifecycle" }
 androidx-tv-material = { group = "androidx.tv", name = "tv-material", version.ref = "version-tv-material" }

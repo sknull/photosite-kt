@@ -110,7 +110,7 @@ class DefaultFilesystemPageRepository : FilesystemPageRepository {
             ?.sortedBy { c -> c.path }
             ?.toMutableList()
             ?: mutableListOf()
-        if (page.children.isNotEmpty()) {
+        if (page.children.isNotEmpty() && page.icon == null) {
             page.icon = "folder"
         }
     }
