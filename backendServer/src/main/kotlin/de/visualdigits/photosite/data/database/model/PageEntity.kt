@@ -29,7 +29,6 @@ data class PageEntity(
     val mode: String? = null,
     val speed: Int? = null,
     val pause: Int? = null,
-    val download: Boolean? = null,
     val sortBy: String? = null,
     val sortDir: String? = null,
     val sortOrder: String? = null,

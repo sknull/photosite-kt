@@ -59,9 +59,7 @@ fun AppCompositionProvider(
         backgroundColor = Color.Transparent,
         buttonShape = MaterialTheme.shapes.extraSmall,
         iconOk = painterResource(Res.drawable.icon_check_small_24px),
-        tooltipOk = UiText.StringResourceId(Res.string.ok),
         iconCancel = painterResource(Res.drawable.icon_cancel_24px),
-        tooltipCancel = UiText.StringResourceId(Res.string.cancel),
         buttonColor = Color.Black,
         containerShape = MaterialTheme.shapes.small,
     )

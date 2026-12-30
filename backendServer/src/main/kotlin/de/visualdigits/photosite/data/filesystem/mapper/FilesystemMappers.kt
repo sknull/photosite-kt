@@ -36,7 +36,6 @@ fun ContentDescriptor.toContent(): Content {
         mode = mode,
         speed = speed,
         pause = pause,
-        download = download,
         sort = sort?.toSort(),
         teaser = teaser?.toTeaser(),
         captions = captions.map { it.toCaption() },

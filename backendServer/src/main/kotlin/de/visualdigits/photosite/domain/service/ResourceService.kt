@@ -3,72 +3,51 @@ package de.visualdigits.photosite.domain.service
 import de.visualdigits.photosite.domain.data.model.photosite.Photosite
 import jakarta.servlet.http.HttpServletRequest
 import jakarta.servlet.http.HttpServletResponse
-import org.apache.commons.io.IOUtils
 import org.apache.tika.metadata.Metadata
 import org.apache.tika.metadata.TikaCoreProperties
 import org.apache.tika.parser.AutoDetectParser
 import org.springframework.stereotype.Service
+import org.springframework.web.util.UriUtils
 import java.io.BufferedInputStream
 import java.io.File
 import java.io.FileInputStream
 import java.io.IOException
 import java.io.UnsupportedEncodingException
-import java.net.URLDecoder
+import java.nio.file.Files
 import java.nio.file.Paths
 
 @Service
 class ResourceService() {
+
+    private val ALLOWED_FILES = listOf("resources", ".well-known")
+
+    private val root = Photosite.rootDirectory.canonicalFile.toPath()
 
     fun getResource(
         request: HttpServletRequest,
         response: HttpServletResponse
     ) {
         val requestUri = getRequestUri(request)
-        if (resourceFileExists(requestUri)) {
-            if (requestUri.startsWith("/resources") || requestUri.startsWith("/.well-known")) {
-                getResource(requestUri, response)
-            } else {
-                response.sendError(404)
-            }
+        val file = root.resolve(requestUri.removePrefix("/")).normalize()
+        val allowed = ALLOWED_FILES.any { file.startsWith(root.resolve(it)) }
+
+        if (!allowed || !Files.isRegularFile(file)) {
+            response.sendError(HttpServletResponse.SC_NOT_FOUND)
+            return
         }
+
+        response.contentType = detectMimeType(file.toFile())
+        Files.copy(file, response.outputStream)
     }
 
     private fun getRequestUri(request: HttpServletRequest): String {
         var uri = ""
         try {
-            uri = URLDecoder.decode(request.requestURI, request.characterEncoding)
+            uri = UriUtils.decode(request.requestURI.removePrefix(request.contextPath), request.characterEncoding)
         } catch (_: UnsupportedEncodingException) {
             // ignore
         }
         return uri
-    }
-
-    private fun resourceFileExists(resourcePath: String): Boolean {
-        val file = getResourceFile(resourcePath)
-        return file?.isFile() == true && file.exists()
-    }
-
-    private fun getResourceFile(resourcePath: String): File? {
-        return Paths.get(Photosite.rootDirectory.canonicalPath, resourcePath).toFile()
-    }
-
-    private fun getResource(
-        resourcePath: String,
-        response: HttpServletResponse
-    ) {
-        val file = getResourceFile(resourcePath)
-        try {
-            file?.let { f -> FileInputStream(f).use { ins ->
-                response.outputStream.use { outs ->
-                    val mimeType = detectMimeType(file)
-                    response.contentType = mimeType
-                    IOUtils.copy(ins, outs)
-                }
-            }
-            }
-        } catch (e: IOException) {
-            throw kotlin.IllegalStateException("Could not hand out resource: $resourcePath", e)
-        }
     }
 
     private fun detectMimeType(file: File): String {

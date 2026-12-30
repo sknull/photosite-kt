@@ -87,4 +87,5 @@ tasks.withType<Javadoc>() {
 
 tasks.bootJar {
     enabled = true
+    archiveBaseName = "photosite"
 }

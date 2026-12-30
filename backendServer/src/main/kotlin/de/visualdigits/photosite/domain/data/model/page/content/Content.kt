@@ -9,7 +9,6 @@ data class Content(
     val mode: String? = null,
     val speed: Int? = null,
     val pause: Int? = null,
-    val download: Boolean? = null,
     val sort: Sort? = null,
     val teaser: Teaser? = null,
     var captions: List<Caption> = listOf(),

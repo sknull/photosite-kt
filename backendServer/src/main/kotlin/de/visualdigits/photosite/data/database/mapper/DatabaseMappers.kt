@@ -46,7 +46,6 @@ fun Page.toPageEntity(): PageEntity {
         mode = content.mode,
         speed = content.speed,
         pause = content.pause,
-        download = content.download,
         sortBy = content.sort?.by,
         sortDir = content.sort?.dir?.name,
         sortOrder = content.sort?.order,
@@ -79,7 +78,6 @@ fun Page.toPageDto(nulloutContent: Boolean = false): PageDto {
                 mode = content.mode,
                 speed = content.speed,
                 pause = content.pause,
-                download = content.download,
                 sort = SortDto(
                     by = content.sort?.by,
                     dir = content.sort?.dir,
@@ -136,7 +134,6 @@ fun PageEntity.toPage(): Page {
             mode = mode,
             speed = speed,
             pause = pause,
-            download = download,
             sort = Sort(
                 by = sortBy,
                 dir = sortDir?.let { d -> SortDir.valueOf(d) },
@@ -180,7 +177,6 @@ fun PageEntity.toPageDto(): PageDto {
             mode = mode,
             speed = speed,
             pause = pause,
-            download = download,
             sort = SortDto(
                 by = sortBy,
                 dir = sortDir?.let { d -> SortDir.valueOf(d) },

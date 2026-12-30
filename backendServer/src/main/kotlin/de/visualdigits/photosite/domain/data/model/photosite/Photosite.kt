@@ -44,11 +44,22 @@ data class Photosite(
     val pluginsMap: MutableMap<ContentType, Plugin> = mutableMapOf()
 
     var siteUrl: String? = null
+        private set
+
     var pageMap: Map<String, Page> = mapOf()
+        private set
+
     var pageTree: Page = Page()
+        private set
+
     var mainTree: Page = Page()
+        private set
+
     var subTrees: List<Page> = listOf()
+        private set
+
     var staticTree: Page = Page()
+        private set
 
     val mainTreeDto: PageDto
         get() = mainTree.toPageDto()
